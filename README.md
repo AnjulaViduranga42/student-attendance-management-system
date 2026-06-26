@@ -159,6 +159,28 @@ Important relationships:
 | Lecturer | `lecturer1` | `lec123` |
 | Lecturer | `lecturer2` | `lec123` |
 
+## Screenshots
+
+### Login Screen
+
+![Login Screen](screenshots/login.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Student Management
+
+![Student Management](screenshots/student-management.png)
+
+### Attendance Marking
+
+![Attendance Marking](screenshots/attendance-marking.png)
+
+### Attendance Reports
+
+![Attendance Reports](screenshots/attendance-report.png)
+
 ## Coursework Notes
 
 This project was built according to the coursework requirements:
