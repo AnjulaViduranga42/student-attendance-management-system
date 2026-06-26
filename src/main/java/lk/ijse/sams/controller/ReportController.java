@@ -17,6 +17,7 @@ import lk.ijse.sams.service.CourseService;
 import lk.ijse.sams.service.StudentService;
 import lk.ijse.sams.util.AlertUtil;
 
+// Controller for attendance report filters and result table.
 public class ReportController {
     private final AttendanceService attendanceService = new AttendanceService();
     private final StudentService studentService = new StudentService();
@@ -29,6 +30,7 @@ public class ReportController {
     private final TableView<AttendanceReportDTO> table = new TableView<>();
 
     public Parent getView() {
+        // Report rows come from a DTO because the table displays joined data from many tables.
         table.getColumns().setAll(column("Reg No", "registrationNo"), column("Student", "studentName"),
                 column("Course", "courseName"), column("Subject", "subjectName"), column("Date", "classDate"),
                 column("Status", "status"));
@@ -54,6 +56,7 @@ public class ReportController {
 
     private void search() {
         try {
+            // Null values mean "no filter" for that field.
             Student student = studentCombo.getValue();
             Course course = courseCombo.getValue();
             Subject subject = subjectCombo.getValue();
@@ -80,6 +83,7 @@ public class ReportController {
 
     private void loadFilters() {
         try {
+            // Load all filter options once when the report screen opens.
             studentCombo.setItems(FXCollections.observableArrayList(studentService.getAllStudents()));
             courseCombo.setItems(FXCollections.observableArrayList(courseService.getAllCourses()));
             subjectCombo.setItems(FXCollections.observableArrayList(courseService.getAllSubjects()));

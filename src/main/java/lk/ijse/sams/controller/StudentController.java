@@ -14,6 +14,7 @@ import lk.ijse.sams.service.CourseService;
 import lk.ijse.sams.service.StudentService;
 import lk.ijse.sams.util.AlertUtil;
 
+// Controller for student CRUD operations.
 public class StudentController {
     private final StudentService studentService = new StudentService();
     private final CourseService courseService = new CourseService();
@@ -25,6 +26,7 @@ public class StudentController {
     private final ComboBox<Course> courseCombo = new ComboBox<>();
 
     public Parent getView() {
+        // Table and form are kept on the same screen for quick CRUD workflow.
         table.getColumns().setAll(column("ID", "studentId"), column("Reg No", "registrationNo"),
                 column("Name", "fullName"), column("Email", "email"), column("Phone", "phone"));
         table.getSelectionModel().selectedItemProperty().addListener((obs, old, student) -> fillForm(student));
@@ -91,6 +93,7 @@ public class StudentController {
     }
 
     private Student readStudent(int id) {
+        // Convert the current form state into an entity before passing it to the service layer.
         Course course = courseCombo.getValue();
         return new Student(id, regNoField.getText(), nameField.getText(), emailField.getText(),
                 phoneField.getText(), course == null ? 0 : course.getCourseId());
@@ -112,6 +115,7 @@ public class StudentController {
 
     private void loadData() {
         try {
+            // Refresh students and courses so new course records are available for enrollment.
             table.setItems(FXCollections.observableArrayList(studentService.getAllStudents()));
             courseCombo.setItems(FXCollections.observableArrayList(courseService.getAllCourses()));
         } catch (Exception e) {

@@ -1,5 +1,6 @@
 package lk.ijse.sams.entity;
 
+// Entity class representing one row in the lecturers table.
 public class Lecturer {
     private int lecturerId;
     private int userId;

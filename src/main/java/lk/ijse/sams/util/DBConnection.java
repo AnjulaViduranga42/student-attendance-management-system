@@ -10,6 +10,7 @@ public class DBConnection {
     private final Connection connection;
 
     private DBConnection() throws SQLException {
+        // Centralized JDBC settings make it easier to change database credentials in one place.
         String url = "jdbc:mysql://localhost:3306/sams_db";
         String username = "root";
         String password = "Sgic@2030";
@@ -18,6 +19,7 @@ public class DBConnection {
     }
 
     public static DBConnection getInstance() throws SQLException {
+        // Reuse one connection instance for this small desktop application.
         if (dbConnection == null || dbConnection.connection.isClosed()) {
             dbConnection = new DBConnection();
         }

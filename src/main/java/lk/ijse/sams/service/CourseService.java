@@ -9,6 +9,7 @@ import lk.ijse.sams.util.ValidationUtil;
 import java.sql.SQLException;
 import java.util.List;
 
+// Service class for course and subject business rules.
 public class CourseService {
     private final CourseDAO courseDAO = new CourseDAO();
     private final SubjectDAO subjectDAO = new SubjectDAO();
@@ -54,12 +55,14 @@ public class CourseService {
     }
 
     private void validateCourse(Course course) {
+        // Course code and name are mandatory because they identify the course in UI lists.
         if (ValidationUtil.isBlank(course.getCourseCode()) || ValidationUtil.isBlank(course.getCourseName())) {
             throw new IllegalArgumentException("Course code and name are required.");
         }
     }
 
     private void validateSubject(Subject subject) {
+        // A subject must always belong to a valid course.
         if (subject.getCourseId() <= 0 || ValidationUtil.isBlank(subject.getSubjectCode())
                 || ValidationUtil.isBlank(subject.getSubjectName())) {
             throw new IllegalArgumentException("Course, subject code, and subject name are required.");

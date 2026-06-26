@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// DAO class for subject table operations.
 public class SubjectDAO {
     public boolean save(Subject subject) throws SQLException {
         String sql = "INSERT INTO subjects (course_id, subject_code, subject_name) VALUES (?, ?, ?)";
@@ -49,6 +50,7 @@ public class SubjectDAO {
 
     public List<Subject> findByCourse(int courseId) throws SQLException {
         List<Subject> subjects = new ArrayList<>();
+        // Used when a screen needs only the subjects attached to one course.
         try (PreparedStatement statement = connection().prepareStatement("SELECT * FROM subjects WHERE course_id = ? ORDER BY subject_code")) {
             statement.setInt(1, courseId);
             ResultSet resultSet = statement.executeQuery();
@@ -67,6 +69,7 @@ public class SubjectDAO {
         }
     }
 
+    // Convert the current ResultSet row into a Subject entity.
     private Subject map(ResultSet resultSet) throws SQLException {
         return new Subject(
                 resultSet.getInt("subject_id"),
@@ -76,6 +79,7 @@ public class SubjectDAO {
         );
     }
 
+    // Use the shared connection utility so connection details stay centralized.
     private Connection connection() throws SQLException {
         return DBConnection.getInstance().getConnection();
     }

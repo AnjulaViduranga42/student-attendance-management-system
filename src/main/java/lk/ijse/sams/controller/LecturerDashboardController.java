@@ -8,10 +8,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import lk.ijse.sams.util.SceneNavigator;
 
+// Controller for the lecturer dashboard and restricted lecturer modules.
 public class LecturerDashboardController {
     private final BorderPane root = new BorderPane();
 
     public Parent getView() {
+        // Lecturer users only receive class schedule and attendance features.
         Label title = new Label("Lecturer Dashboard");
         title.getStyleClass().add("title");
 

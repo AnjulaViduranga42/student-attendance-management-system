@@ -8,10 +8,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import lk.ijse.sams.util.SceneNavigator;
 
+// Controller for the admin dashboard and module navigation.
 public class AdminDashboardController {
     private final BorderPane root = new BorderPane();
 
     public Parent getView() {
+        // Admin users can access all coursework modules.
         Label title = new Label("Admin Dashboard");
         title.getStyleClass().add("title");
 

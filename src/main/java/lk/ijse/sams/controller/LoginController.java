@@ -14,12 +14,14 @@ import lk.ijse.sams.service.AuthService;
 import lk.ijse.sams.util.AlertUtil;
 import lk.ijse.sams.util.SceneNavigator;
 
+// Controller for the login screen.
 public class LoginController {
     private final AuthService authService = new AuthService();
     private final TextField usernameField = new TextField();
     private final PasswordField passwordField = new PasswordField();
 
     public Parent getView() {
+        // Build a simple JavaFX form programmatically to keep the starter project easy to follow.
         Label title = new Label("Student Attendance Management System");
         title.getStyleClass().add("title");
 
@@ -49,6 +51,7 @@ public class LoginController {
     private void login() {
         try {
             User user = authService.login(usernameField.getText(), passwordField.getText());
+            // Navigation utility decides which dashboard to open based on the user's role.
             SceneNavigator.showDashboard(user);
         } catch (Exception e) {
             AlertUtil.showError(e.getMessage());

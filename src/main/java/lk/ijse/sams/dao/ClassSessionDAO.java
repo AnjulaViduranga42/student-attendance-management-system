@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// DAO class for class scheduling operations.
 public class ClassSessionDAO {
     public boolean save(ClassSession session) throws SQLException {
         String sql = "INSERT INTO class_sessions (course_id, subject_id, lecturer_id, class_date, start_time, end_time, location) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -37,9 +38,11 @@ public class ClassSessionDAO {
     }
 
     public List<ClassSession> findByLecturer(int lecturerId) throws SQLException {
+        // Lecturer role should only see sessions assigned to that lecturer.
         return findBySql("SELECT * FROM class_sessions WHERE lecturer_id = ? ORDER BY class_date DESC, start_time DESC", lecturerId);
     }
 
+    // Shared query helper keeps the all-sessions and lecturer-only queries consistent.
     private List<ClassSession> findBySql(String sql, int lecturerId) throws SQLException {
         List<ClassSession> sessions = new ArrayList<>();
         try (PreparedStatement statement = connection().prepareStatement(sql)) {
@@ -54,6 +57,7 @@ public class ClassSessionDAO {
         return sessions;
     }
 
+    // Reuses parameter binding for both insert and update statements.
     private void fill(PreparedStatement statement, ClassSession session) throws SQLException {
         statement.setInt(1, session.getCourseId());
         statement.setInt(2, session.getSubjectId());
@@ -64,6 +68,7 @@ public class ClassSessionDAO {
         statement.setString(7, session.getLocation());
     }
 
+    // Convert the current ResultSet row into a ClassSession entity.
     private ClassSession map(ResultSet resultSet) throws SQLException {
         return new ClassSession(
                 resultSet.getInt("session_id"),

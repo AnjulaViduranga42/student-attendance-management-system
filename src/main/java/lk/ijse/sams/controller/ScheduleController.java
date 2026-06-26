@@ -20,6 +20,7 @@ import lk.ijse.sams.util.SceneNavigator;
 
 import java.time.LocalTime;
 
+// Controller for class scheduling. It can run in admin-edit mode or lecturer-read-only mode.
 public class ScheduleController {
     private final boolean lecturerOnly;
     private final ScheduleService scheduleService = new ScheduleService();
@@ -39,6 +40,7 @@ public class ScheduleController {
     }
 
     public Parent getView() {
+        // The same schedule view is reused for admins and lecturers with different permissions.
         table.getColumns().setAll(column("ID", "sessionId"), column("Course ID", "courseId"),
                 column("Subject ID", "subjectId"), column("Date", "classDate"), column("Start", "startTime"),
                 column("End", "endTime"), column("Location", "location"));
@@ -54,6 +56,7 @@ public class ScheduleController {
         form.addRow(4, new Label("Start HH:mm"), startTimeField);
         form.addRow(5, new Label("End HH:mm"), endTimeField);
         form.addRow(6, new Label("Location"), locationField);
+        // Lecturers may view their classes, but scheduling changes remain admin-only.
         form.setDisable(lecturerOnly);
 
         Button save = new Button("Save");
@@ -110,6 +113,7 @@ public class ScheduleController {
     }
 
     private ClassSession readSession(int id) {
+        // Parse HH:mm values into LocalTime before the DAO converts them to SQL TIME values.
         Course course = courseCombo.getValue();
         Subject subject = subjectCombo.getValue();
         Lecturer lecturer = lecturerCombo.getValue();
@@ -137,6 +141,7 @@ public class ScheduleController {
             subjectCombo.setItems(FXCollections.observableArrayList(courseService.getAllSubjects()));
             lecturerCombo.setItems(FXCollections.observableArrayList(lecturerService.getAllLecturers()));
             if (lecturerOnly) {
+                // Logged-in lecturer only sees sessions assigned to their lecturer profile.
                 Lecturer lecturer = lecturerService.getByUserId(SceneNavigator.getLoggedUser().getUserId());
                 table.setItems(FXCollections.observableArrayList(scheduleService.getSessionsByLecturer(lecturer.getLecturerId())));
             } else {

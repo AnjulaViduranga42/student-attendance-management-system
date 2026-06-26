@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// DAO class for course table operations.
 public class CourseDAO {
     public boolean save(Course course) throws SQLException {
         String sql = "INSERT INTO courses (course_code, course_name, description) VALUES (?, ?, ?)";
@@ -38,6 +39,7 @@ public class CourseDAO {
 
     public List<Course> findAll() throws SQLException {
         List<Course> courses = new ArrayList<>();
+        // Ordering improves readability in ComboBox and TableView controls.
         try (PreparedStatement statement = connection().prepareStatement("SELECT * FROM courses ORDER BY course_code");
              ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
@@ -55,6 +57,7 @@ public class CourseDAO {
         }
     }
 
+    // Convert the current ResultSet row into a Course entity.
     private Course map(ResultSet resultSet) throws SQLException {
         return new Course(
                 resultSet.getInt("course_id"),
@@ -64,6 +67,7 @@ public class CourseDAO {
         );
     }
 
+    // Use the shared connection utility so connection details stay centralized.
     private Connection connection() throws SQLException {
         return DBConnection.getInstance().getConnection();
     }

@@ -13,6 +13,7 @@ import lk.ijse.sams.entity.Subject;
 import lk.ijse.sams.service.CourseService;
 import lk.ijse.sams.util.AlertUtil;
 
+// Controller for course CRUD and subject CRUD.
 public class CourseController {
     private final CourseService service = new CourseService();
     private final TableView<Course> courseTable = new TableView<>();
@@ -25,6 +26,7 @@ public class CourseController {
     private final TextField subjectNameField = new TextField();
 
     public Parent getView() {
+        // One screen handles both course records and their related subjects.
         configureTables();
         Button saveCourse = new Button("Save Course");
         Button updateCourse = new Button("Update Course");
@@ -61,10 +63,12 @@ public class CourseController {
     }
 
     private void configureTables() {
+        // PropertyValueFactory reads values from entity getter methods.
         courseTable.getColumns().setAll(column("ID", "courseId"), column("Code", "courseCode"), column("Name", "courseName"));
         subjectTable.getColumns().setAll(column("ID", "subjectId"), column("Code", "subjectCode"), column("Name", "subjectName"));
         courseTable.setPrefWidth(500);
         subjectTable.setPrefWidth(500);
+        // When a row is selected, copy its values into the form for update/delete actions.
         courseTable.getSelectionModel().selectedItemProperty().addListener((obs, old, course) -> {
             if (course != null) {
                 courseCodeField.setText(course.getCourseCode());
@@ -173,6 +177,7 @@ public class CourseController {
 
     private void loadData() {
         try {
+            // Reload tables and ComboBox values after every save/update/delete.
             courseTable.setItems(FXCollections.observableArrayList(service.getAllCourses()));
             subjectTable.setItems(FXCollections.observableArrayList(service.getAllSubjects()));
             courseCombo.setItems(FXCollections.observableArrayList(service.getAllCourses()));

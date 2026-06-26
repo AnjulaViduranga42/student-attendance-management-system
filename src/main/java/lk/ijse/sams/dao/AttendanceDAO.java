@@ -9,8 +9,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+// DAO class for attendance marking and attendance report queries.
 public class AttendanceDAO {
     public boolean saveOrUpdate(Attendance attendance) throws SQLException {
+        // MySQL upsert supports both first-time marking and later correction of the same record.
         String sql = """
                 INSERT INTO attendance (session_id, student_id, status, remarks)
                 VALUES (?, ?, ?, ?)
@@ -37,6 +39,7 @@ public class AttendanceDAO {
 
     public List<AttendanceReportDTO> findReport(Integer studentId, Integer courseId, Integer subjectId,
                                                 LocalDate fromDate, LocalDate toDate) throws SQLException {
+        // Build optional filters safely with PreparedStatement parameters.
         StringBuilder sql = new StringBuilder("""
                 SELECT st.registration_no, st.full_name AS student_name, c.course_name, s.subject_name,
                        cs.class_date, a.status
@@ -72,6 +75,7 @@ public class AttendanceDAO {
 
         List<AttendanceReportDTO> reports = new ArrayList<>();
         try (PreparedStatement statement = connection().prepareStatement(sql.toString())) {
+            // Bind values in the same order the optional filters were appended.
             for (int i = 0; i < values.size(); i++) {
                 statement.setObject(i + 1, values.get(i));
             }
@@ -90,6 +94,7 @@ public class AttendanceDAO {
         return reports;
     }
 
+    // Convert the current ResultSet row into an Attendance entity.
     private Attendance map(ResultSet resultSet) throws SQLException {
         Timestamp markedAt = resultSet.getTimestamp("marked_at");
         return new Attendance(

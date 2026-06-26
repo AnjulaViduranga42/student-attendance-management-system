@@ -3,6 +3,7 @@ package lk.ijse.sams.entity;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+// Entity class representing one scheduled class session.
 public class ClassSession {
     private int sessionId;
     private int courseId;

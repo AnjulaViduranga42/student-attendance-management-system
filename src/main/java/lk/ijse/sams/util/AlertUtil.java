@@ -6,6 +6,7 @@ public class AlertUtil {
     private AlertUtil() {
     }
 
+    // Small helper methods keep controller code readable and consistent.
     public static void showInfo(String message) {
         show(Alert.AlertType.INFORMATION, "Information", message);
     }

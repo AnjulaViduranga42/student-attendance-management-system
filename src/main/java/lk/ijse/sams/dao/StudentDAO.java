@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// DAO class for student table operations.
 public class StudentDAO {
     public boolean save(Student student) throws SQLException {
         String sql = "INSERT INTO students (registration_no, full_name, email, phone, course_id) VALUES (?, ?, ?, ?, ?)";
@@ -45,6 +46,7 @@ public class StudentDAO {
 
     public List<Student> findByCourse(int courseId) throws SQLException {
         List<Student> students = new ArrayList<>();
+        // Attendance marking loads the student list from the selected class session's course.
         try (PreparedStatement statement = connection().prepareStatement("SELECT * FROM students WHERE course_id = ? ORDER BY registration_no")) {
             statement.setInt(1, courseId);
             ResultSet resultSet = statement.executeQuery();
@@ -63,6 +65,7 @@ public class StudentDAO {
         }
     }
 
+    // Reuses parameter binding for both insert and update statements.
     private void fill(PreparedStatement statement, Student student) throws SQLException {
         statement.setString(1, student.getRegistrationNo());
         statement.setString(2, student.getFullName());
@@ -71,6 +74,7 @@ public class StudentDAO {
         statement.setInt(5, student.getCourseId());
     }
 
+    // Convert the current ResultSet row into a Student entity.
     private Student map(ResultSet resultSet) throws SQLException {
         return new Student(
                 resultSet.getInt("student_id"),

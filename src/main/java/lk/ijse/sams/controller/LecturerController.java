@@ -16,6 +16,7 @@ import lk.ijse.sams.util.AlertUtil;
 
 import java.util.List;
 
+// Controller for lecturer CRUD and subject assignment management.
 public class LecturerController {
     private final LecturerService lecturerService = new LecturerService();
     private final CourseService courseService = new CourseService();
@@ -28,6 +29,7 @@ public class LecturerController {
     private final ListView<Subject> subjectList = new ListView<>();
 
     public Parent getView() {
+        // Multiple selection allows one lecturer to teach several subjects.
         table.getColumns().setAll(column("ID", "lecturerId"), column("Name", "fullName"),
                 column("Email", "email"), column("Phone", "phone"));
         table.getSelectionModel().selectedItemProperty().addListener((obs, old, lecturer) -> fillForm(lecturer));
@@ -59,6 +61,7 @@ public class LecturerController {
 
     private void save() {
         try {
+            // Saving a lecturer creates both the lecturer profile and the lecturer login account.
             lecturerService.saveLecturer(usernameField.getText(), passwordField.getText(),
                     new Lecturer(0, 0, nameField.getText(), emailField.getText(), phoneField.getText()), selectedSubjectIds());
             loadData();
@@ -123,6 +126,7 @@ public class LecturerController {
     }
 
     private List<Integer> selectedSubjectIds() {
+        // Store only ids in the relationship table, not display text.
         return subjectList.getSelectionModel().getSelectedItems().stream()
                 .map(Subject::getSubjectId)
                 .toList();

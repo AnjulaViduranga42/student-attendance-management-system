@@ -19,6 +19,7 @@ import lk.ijse.sams.service.StudentService;
 import lk.ijse.sams.util.AlertUtil;
 import lk.ijse.sams.util.SceneNavigator;
 
+// Controller for lecturer attendance marking and updates.
 public class AttendanceController {
     private final AttendanceService attendanceService = new AttendanceService();
     private final ScheduleService scheduleService = new ScheduleService();
@@ -30,6 +31,7 @@ public class AttendanceController {
     private final TextField remarksField = new TextField();
 
     public Parent getView() {
+        // Students are loaded after a lecturer selects one of their assigned class sessions.
         studentTable.getColumns().setAll(column("ID", "studentId"), column("Reg No", "registrationNo"), column("Name", "fullName"));
         studentTable.getSelectionModel().selectedItemProperty().addListener((obs, old, student) -> loadExistingAttendance(student));
 
@@ -61,6 +63,7 @@ public class AttendanceController {
             return;
         }
         try {
+            // saveOrUpdate lets lecturers correct a previous mark without creating duplicate rows.
             attendanceService.markAttendance(new Attendance(0, session.getSessionId(), student.getStudentId(),
                     statusCombo.getValue(), remarksField.getText(), null));
             AlertUtil.showInfo("Attendance saved.");
@@ -85,6 +88,7 @@ public class AttendanceController {
             return;
         }
         try {
+            // Only students enrolled in the class session's course should appear for marking.
             studentTable.setItems(FXCollections.observableArrayList(studentService.getStudentsByCourse(session.getCourseId())));
         } catch (Exception e) {
             AlertUtil.showError(e.getMessage());
@@ -97,6 +101,7 @@ public class AttendanceController {
             return;
         }
         try {
+            // If attendance already exists, show it so the lecturer can update it.
             Attendance attendance = attendanceService.findAttendance(session.getSessionId(), student.getStudentId());
             if (attendance != null) {
                 statusCombo.setValue(attendance.getStatus());

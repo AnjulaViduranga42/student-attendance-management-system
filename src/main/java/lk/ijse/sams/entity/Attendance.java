@@ -2,6 +2,7 @@ package lk.ijse.sams.entity;
 
 import java.time.LocalDateTime;
 
+// Entity class representing one student's attendance record for one class session.
 public class Attendance {
     private int attendanceId;
     private int sessionId;

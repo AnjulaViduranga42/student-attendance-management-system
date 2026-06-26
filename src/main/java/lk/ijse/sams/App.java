@@ -8,6 +8,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
+        // Keep application navigation in one utility so controllers do not manage the primary stage directly.
         SceneNavigator.init(stage);
         SceneNavigator.showLogin();
     }

@@ -24,11 +24,13 @@ public class SceneNavigator {
     }
 
     public static void showLogin() {
+        // Clear the session when returning to the login screen.
         loggedUser = null;
         setScene(new LoginController().getView(), "SAMS - Login", 420, 320);
     }
 
     public static void showDashboard(User user) {
+        // Role-based routing is handled here so individual controllers stay focused on UI actions.
         loggedUser = user;
         if ("ADMIN".equals(user.getRole())) {
             setScene(new AdminDashboardController().getView(), "SAMS - Admin Dashboard", 1100, 720);

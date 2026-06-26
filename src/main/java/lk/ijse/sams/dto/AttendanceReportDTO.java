@@ -2,6 +2,7 @@ package lk.ijse.sams.dto;
 
 import java.time.LocalDate;
 
+// DTO used by the report screen to carry joined data from several tables.
 public class AttendanceReportDTO {
     private String registrationNo;
     private String studentName;

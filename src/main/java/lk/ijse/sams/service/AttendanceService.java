@@ -9,10 +9,12 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
+// Service class for attendance marking and report retrieval.
 public class AttendanceService {
     private final AttendanceDAO attendanceDAO = new AttendanceDAO();
 
     public boolean markAttendance(Attendance attendance) throws SQLException {
+        // Attendance requires one selected session, one selected student, and one valid status.
         if (attendance.getSessionId() <= 0 || attendance.getStudentId() <= 0 || ValidationUtil.isBlank(attendance.getStatus())) {
             throw new IllegalArgumentException("Session, student, and attendance status are required.");
         }

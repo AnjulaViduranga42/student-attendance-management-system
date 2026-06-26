@@ -7,6 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// DAO class for lecturer profiles and lecturer-subject assignments.
 public class LecturerDAO {
     public int save(Lecturer lecturer) throws SQLException {
         String sql = "INSERT INTO lecturers (user_id, full_name, email, phone) VALUES (?, ?, ?, ?)";
@@ -63,6 +64,7 @@ public class LecturerDAO {
 
     public void assignSubjects(int lecturerId, List<Integer> subjectIds) throws SQLException {
         Connection connection = connection();
+        // Replace assignments atomically from the UI selection to avoid stale subject links.
         try (PreparedStatement delete = connection.prepareStatement("DELETE FROM lecturer_subjects WHERE lecturer_id = ?");
              PreparedStatement insert = connection.prepareStatement("INSERT INTO lecturer_subjects (lecturer_id, subject_id) VALUES (?, ?)")) {
             delete.setInt(1, lecturerId);
@@ -88,6 +90,7 @@ public class LecturerDAO {
         return subjectIds;
     }
 
+    // Convert the current ResultSet row into a Lecturer entity.
     private Lecturer map(ResultSet resultSet) throws SQLException {
         return new Lecturer(
                 resultSet.getInt("lecturer_id"),
